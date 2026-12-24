@@ -57,12 +57,15 @@
           ${tag ? `<span class="p-tag">${tag}</span>` : ""}
           <img src="${url(p.gallery[0])}" alt="${name}" loading="lazy" width="220" height="168">
         </a>
+        <div class="p-swatches" aria-hidden="true">
+          ${p.colors.slice(0, 4).map((c) => `<span class="p-swatch-dot" style="background:${c.hex}" title="${lang === "ar" ? c.ar : c.en}"></span>`).join("")}
+        </div>
         <div class="p-code" dir="ltr">${p.model}</div>
         <h3 class="p-name"><a href="${url(`products/${p.slug}/`)}">${name}</a></h3>
         <p class="p-specs">${summary}</p>
         <div class="p-actions">
-          <button type="button" class="btn-card-wa" data-quick-wa="${p.slug}">${t("card.askWa")}</button>
           <a href="${url(`products/${p.slug}/`)}" class="btn-card-detail">${t("card.details")}</a>
+          <button type="button" class="btn-card-wa" data-quick-wa="${p.slug}">${t("card.askWa")}</button>
         </div>
       </article>
     `;
@@ -86,28 +89,91 @@
 
   /* ================= HOME PAGE ================= */
   let activeSlide = 0;
+  let activePickTab = "highlights";
   function initHome() {
     const heroTitle = document.getElementById("heroTitle");
     if (!heroTitle) return;
 
+    const heroSection = document.getElementById("heroSection");
+    const heroLearnLink = document.getElementById("heroLearnLink");
+    const waHero = document.getElementById("heroWaCta");
+
     const renderSlide = (idx) => {
-      activeSlide = idx;
-      const s = DATA.heroSlides[idx];
+      activeSlide = (idx + DATA.heroSlides.length) % DATA.heroSlides.length;
+      const s = DATA.heroSlides[activeSlide];
       const copy = s[lang];
+      const isLight = s.theme === "light";
+      if (heroSection) heroSection.classList.toggle("is-light", isLight);
+      if (waHero) {
+        waHero.className = isLight ? "btn-solid" : "btn-white";
+      }
+      if (heroLearnLink && s.slug) {
+        heroLearnLink.href = url(`products/${s.slug}/`);
+      }
       document.getElementById("heroLabel").textContent = copy.label;
       heroTitle.textContent = copy.title;
       document.getElementById("heroSub").textContent = copy.sub;
       const img = document.getElementById("heroImage");
-      img.style.opacity = "0.25";
+      img.style.opacity = "0.2";
+      img.style.transform = "scale(0.97)";
       setTimeout(() => {
         img.src = url(s.img);
         img.alt = copy.title;
         img.style.opacity = "1";
-      }, 110);
-      document.querySelectorAll(".hero-nav-tab").forEach((b, i) => {
-        b.classList.toggle("active", i === idx);
-        b.setAttribute("aria-selected", String(i === idx));
+        img.style.transform = "scale(1)";
+      }, 120);
+      document.querySelectorAll(".hero-prog-btn").forEach((b, i) => {
+        b.classList.toggle("active", i === activeSlide);
+        b.setAttribute("aria-selected", String(i === activeSlide));
       });
+    };
+
+    const renderPicks = () => {
+      const tabWrap = document.getElementById("homePickTabs");
+      const grid = document.getElementById("homeBentoGrid");
+      if (!tabWrap || !grid) return;
+
+      const tabs = [
+        { id: "highlights", label: t("home.picksAll") },
+        ...DATA.categories.map((c) => ({ id: c.id, label: lang === "ar" ? c.nameAr : c.nameEn }))
+      ];
+      tabWrap.innerHTML = tabs.map((tb) => `
+        <button type="button" class="samsung-tab ${tb.id === activePickTab ? "active" : ""}" data-pick-tab="${tb.id}">${tb.label}</button>
+      `).join("");
+      tabWrap.querySelectorAll("[data-pick-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activePickTab = btn.dataset.pickTab;
+          renderPicks();
+        });
+      });
+
+      let list = activePickTab === "highlights"
+        ? DATA.products.filter((p) => p.featured).slice(0, 5)
+        : DATA.products.filter((p) => p.cat === activePickTab);
+      if (list.length < 5) {
+        const extras = DATA.products.filter((p) => !list.includes(p));
+        list = [...list, ...extras].slice(0, 5);
+      }
+
+      grid.innerHTML = list.map((p, i) => {
+        const name = lang === "ar" ? p.nameAr : p.nameEn;
+        const tag = lang === "ar" ? p.tagAr : p.tagEn;
+        const isBig = i === 0;
+        return `
+          <article class="bento-card ${isBig ? "featured" : ""}">
+            ${tag ? `<span class="bento-badge">${tag}</span>` : ""}
+            <a href="${url(`products/${p.slug}/`)}" class="bento-img-wrap">
+              <img src="${url(p.gallery[0])}" alt="${name}" loading="lazy" width="${isBig ? 320 : 180}" height="${isBig ? 300 : 155}">
+            </a>
+            <h3 class="bento-title"><a href="${url(`products/${p.slug}/`)}">${name}</a></h3>
+            <p class="bento-meta">${isBig ? (lang === "ar" ? p.summaryAr : p.summaryEn) : p.model}</p>
+            <div class="bento-actions">
+              <a href="${url(`products/${p.slug}/`)}" class="btn-solid btn-sm">${t("card.details")}</a>
+              <button type="button" class="btn-wa-primary btn-sm" data-quick-wa="${p.slug}">${t("card.askWa")}</button>
+            </div>
+          </article>
+        `;
+      }).join("");
     };
 
     const renderCategories = () => {
@@ -120,24 +186,20 @@
           <div class="cat-banner-content">
             <span dir="ltr">${lang === "ar" ? c.kickerAr : c.kickerEn}</span>
             <h3>${lang === "ar" ? c.nameAr : c.nameEn}</h3>
-            <span class="cat-banner-cta">${t("home.catExplore")}</span>
+            <span class="cat-banner-pill">${t("home.catExplore")}</span>
           </div>
         </a>
       `).join("");
     };
 
-    const renderFeatured = () => {
-      const el = document.getElementById("homeFeaturedGrid");
-      if (!el) return;
-      const featured = DATA.products.filter((p) => p.featured).slice(0, 8);
-      el.innerHTML = featured.map(renderProductCard).join("");
-    };
-
-    document.querySelectorAll(".hero-nav-tab").forEach((b) => {
+    document.querySelectorAll(".hero-prog-btn").forEach((b) => {
       b.addEventListener("click", () => renderSlide(Number(b.dataset.slide)));
     });
+    const prevBtn = document.getElementById("heroPrev");
+    const nextBtn = document.getElementById("heroNext");
+    if (prevBtn) prevBtn.addEventListener("click", () => renderSlide(activeSlide - 1));
+    if (nextBtn) nextBtn.addEventListener("click", () => renderSlide(activeSlide + 1));
 
-    const waHero = document.getElementById("heroWaCta");
     if (waHero) {
       waHero.addEventListener("click", () => {
         openWhatsApp({ name: DATA.heroSlides[activeSlide][lang].title });
@@ -146,8 +208,8 @@
 
     window._rerenderPage = () => {
       renderSlide(activeSlide);
+      renderPicks();
       renderCategories();
-      renderFeatured();
     };
     window._rerenderPage();
   }
@@ -265,11 +327,15 @@
         ? `${name} (${product.model}) | البراق للاتصالات`
         : `${name} (${product.model}) | Al Boraq Telecom`;
 
+      const activeColorName = lang === "ar" ? product.colors[colorIdx].ar : product.colors[colorIdx].en;
+      const activeVariant = product.variants[variantIdx];
+
       root.innerHTML = `
         <div class="pdp-grid">
           <div class="pdp-gallery">
             <div class="pdp-main-stage">
               <img id="pdpMainImg" src="${url(product.gallery[imgIdx])}" alt="${name}" width="360" height="340">
+              <span class="pdp-slide-count" dir="ltr">${imgIdx + 1} / ${product.gallery.length}</span>
             </div>
             <div class="pdp-thumbs">
               ${product.gallery.map((src, i) => `
@@ -286,29 +352,36 @@
             <h1 class="pdp-title">${name}</h1>
             <p class="pdp-desc">${desc}</p>
 
-            <div class="pdp-option-group">
-              <span class="pdp-option-label">${t("pdp.color")}</span>
-              <div class="chip-row">
+            <div class="pdp-step">
+              <div class="pdp-step-head">
+                <span class="pdp-step-title">${t("pdp.step1")}</span>
+                <span class="pdp-step-val">${activeColorName}</span>
+              </div>
+              <div class="color-ring-row">
                 ${product.colors.map((c, i) => `
-                  <button type="button" class="opt-chip ${i === colorIdx ? "active" : ""}" data-color="${i}">
-                    <span class="color-swatch" style="background:${c.hex}"></span>
-                    <span>${lang === "ar" ? c.ar : c.en}</span>
+                  <button type="button" class="color-ring-btn ${i === colorIdx ? "active" : ""}" data-color="${i}" aria-label="${lang === "ar" ? c.ar : c.en}" title="${lang === "ar" ? c.ar : c.en}">
+                    <span class="color-ring-fill" style="background:${c.hex}"></span>
                   </button>
                 `).join("")}
               </div>
             </div>
 
-            <div class="pdp-option-group">
-              <span class="pdp-option-label">${t("pdp.variant")}</span>
-              <div class="chip-row">
+            <div class="pdp-step">
+              <div class="pdp-step-head">
+                <span class="pdp-step-title">${t("pdp.step2")}</span>
+                <span class="pdp-step-val" dir="ltr">${activeVariant}</span>
+              </div>
+              <div class="variant-grid">
                 ${product.variants.map((v, i) => `
-                  <button type="button" class="opt-chip ${i === variantIdx ? "active" : ""}" data-variant="${i}" dir="ltr">${v}</button>
+                  <button type="button" class="variant-box ${i === variantIdx ? "active" : ""}" data-variant="${i}" dir="ltr">${v}</button>
                 `).join("")}
               </div>
             </div>
 
-            <div class="pdp-option-group">
-              <label class="pdp-option-label" for="pdpGov">${t("pdp.gov")}</label>
+            <div class="pdp-step">
+              <div class="pdp-step-head">
+                <label class="pdp-step-title" for="pdpGov">${t("pdp.step3")}</label>
+              </div>
               <select id="pdpGov" class="pdp-gov-select">
                 <option value="${t("gov.damascus")}">${t("gov.damascus")}</option>
                 <option value="${t("gov.homs")}">${t("gov.homs")}</option>
@@ -317,7 +390,11 @@
               </select>
             </div>
 
-            <div class="pdp-cta-box">
+            <div class="pdp-summary-card">
+              <div class="pdp-summary-line">
+                <span>${t("pdp.selected")}</span>
+                <span>${activeColorName} | <span dir="ltr">${activeVariant}</span></span>
+              </div>
               <button type="button" class="btn-wa-primary" id="pdpWaBtn">${t("pdp.waCta")}</button>
               <p class="pdp-cta-note">${t("pdp.waNote")}</p>
             </div>

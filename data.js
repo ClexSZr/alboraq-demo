@@ -37,47 +37,53 @@ window.ALBORAQ_DATA = {
   heroSlides: [
     {
       img: "/assets/zfold7-1.webp",
+      slug: "galaxy-z-fold-7-5g",
+      theme: "dark",
       w: 720,
       h: 720,
       ar: {
-        label: "سلسلة Galaxy الرائدة",
-        title: "Galaxy Z Fold 7 و S26 Ultra بالكفالة الرسمية",
-        sub: "أحدث أجهزة سامسونج الأصلية متوفرة الآن في فروع البراق للاتصالات مع ضمان رسمي معتمد وفحص فوري عبر رقم IMEI."
+        label: "Galaxy Flagship 2026 | البراق للاتصالات",
+        title: "Galaxy Z Fold 7",
+        sub: "تصميم قابل للطي فائق النحافة مع كاميرا 200MP وكفالة البراق الرسمية في سوريا."
       },
       en: {
-        label: "Galaxy Flagship Series",
-        title: "Galaxy Z Fold 7 & S26 Ultra with Official Warranty",
-        sub: "Genuine Samsung flagship devices available across Al Boraq Telecom branches with certified warranty and instant IMEI verification."
+        label: "Galaxy Flagship 2026 | Al Boraq Telecom",
+        title: "Galaxy Z Fold 7",
+        sub: "Ultra-slim foldable craftsmanship with 200MP camera and official Al Boraq warranty in Syria."
       }
     },
     {
       img: "/assets/q7f-1.webp",
+      slug: "samsung-q7f-qled-4k",
+      theme: "light",
       w: 720,
       h: 720,
       ar: {
         label: "الأولى عالمياً منذ 2006",
-        title: "شاشات Samsung QLED و Crystal 4K",
-        sub: "دقة 4K حقيقية وألوان Quantum Dot مع خدمة التوصيل والتركيب المنزلي المعتمد في المحافظات."
+        title: "Samsung QLED 4K",
+        sub: "ألوان Quantum Dot نقية بنسبة 100% مع توصيل وتركيب منزلي معتمد في المحافظات."
       },
       en: {
         label: "World's #1 TV Brand Since 2006",
-        title: "Samsung QLED & Crystal 4K Smart TVs",
-        sub: "Vivid 4K detail and Quantum Dot color backed by authorized delivery and professional home installation."
+        title: "Samsung QLED 4K",
+        sub: "100% Color Volume with Quantum Dot backed by authorized delivery and home installation."
       }
     },
     {
       img: "/assets/washer-1.webp",
+      slug: "samsung-washer-9kg-ww90ta046",
+      theme: "light",
       w: 720,
       h: 720,
       ar: {
-        label: "كفاءة طاقة عالية",
-        title: "أجهزة سامسونج المنزلية Digital Inverter",
-        sub: "غسالات EcoBubble وبرادات Twin Cooling ومكيفات Inverter المصممة لأداء هادئ وموثوق لسنوات."
+        label: "كفاءة طاقة A+++ | Digital Inverter",
+        title: "الأجهزة المنزلية الذكية",
+        sub: "غسالات EcoBubble وبرادات Twin Cooling ومكيفات Inverter بكفالة البراق الرسمية."
       },
       en: {
-        label: "High Energy Efficiency",
-        title: "Samsung Digital Inverter Home Appliances",
-        sub: "EcoBubble washers, Twin Cooling refrigerators, and Inverter ACs built for quiet, lasting performance."
+        label: "A+++ Efficiency | Digital Inverter",
+        title: "Smart Home Appliances",
+        sub: "EcoBubble washers, Twin Cooling fridges, and Inverter ACs backed by official warranty."
       }
     }
   ],
@@ -514,11 +520,13 @@ window.ALBORAQ_DATA = {
       "nav.imei": "فحص IMEI",
       "nav.branches": "الفروع والتواصل",
       "search.placeholder": "ابحث عن موديل أو فئة...",
-      "hero.ctaProducts": "تصفح المنتجات",
+      "hero.ctaProducts": "تعرّف على الجهاز",
       "hero.ctaWa": "استفسر عبر واتساب",
-      "hero.tab0": "هواتف Galaxy",
+      "hero.tab0": "Galaxy Z Fold 7",
       "hero.tab1": "شاشات QLED 4K",
       "hero.tab2": "الأجهزة المنزلية",
+      "home.picksTitle": "مختارات البراق المميزة",
+      "home.picksAll": "الأكثر مبيعاً",
       "home.catTitle": "تسوّق حسب الفئة",
       "home.catViewAll": "عرض جميع المنتجات",
       "home.catExplore": "تصفح الفئة",
@@ -545,6 +553,10 @@ window.ALBORAQ_DATA = {
       "catalog.sortCat": "الترتيب: الفئة",
       "catalog.empty": "لا توجد منتجات مطابقة لبحثك الحالي.",
       "catalog.reset": "إعادة ضبط البحث",
+      "pdp.step1": "01. اختر اللون",
+      "pdp.step2": "02. اختر السعة / المقاس",
+      "pdp.step3": "03. اختر المحافظة",
+      "pdp.selected": "اختيارك الحالي:",
       "pdp.warrantyBadge": "مشمول بكفالة البراق الرسمية في سوريا",
       "pdp.color": "اللون:",
       "pdp.variant": "السعة / المقاس:",
@@ -611,11 +623,13 @@ window.ALBORAQ_DATA = {
       "nav.imei": "IMEI Check",
       "nav.branches": "Branches & Contact",
       "search.placeholder": "Search model or category...",
-      "hero.ctaProducts": "Explore Products",
+      "hero.ctaProducts": "Learn more",
       "hero.ctaWa": "Inquire via WhatsApp",
-      "hero.tab0": "Galaxy Phones",
+      "hero.tab0": "Galaxy Z Fold 7",
       "hero.tab1": "QLED 4K TVs",
       "hero.tab2": "Home Appliances",
+      "home.picksTitle": "This Month's Picks",
+      "home.picksAll": "Highlights",
       "home.catTitle": "Shop by Category",
       "home.catViewAll": "View All Products",
       "home.catExplore": "Browse category",
@@ -642,6 +656,10 @@ window.ALBORAQ_DATA = {
       "catalog.sortCat": "Sort: Category",
       "catalog.empty": "No products match your current filter or search.",
       "catalog.reset": "Reset Filters",
+      "pdp.step1": "01. Choose Color",
+      "pdp.step2": "02. Choose Storage / Size",
+      "pdp.step3": "03. Select Governorate",
+      "pdp.selected": "Your Selection:",
       "pdp.warrantyBadge": "Covered by Official Al Boraq Syria Warranty",
       "pdp.color": "Color:",
       "pdp.variant": "Storage / Size:",

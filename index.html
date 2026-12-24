@@ -81,51 +81,64 @@
   </header>
 
   <main>
-    <section class="hero-section">
+    <section class="hero-section" id="heroSection">
+      <button type="button" class="hero-arrow prev" id="heroPrev" aria-label="Previous slide">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+      <button type="button" class="hero-arrow next" id="heroNext" aria-label="Next slide">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+
       <div class="container">
-        <div class="hero-banner">
+        <div class="hero-inner">
           <div>
-            <span class="hero-label" id="heroLabel">سلسلة Galaxy الرائدة</span>
-            <h1 class="hero-title" id="heroTitle">Galaxy Z Fold 7 و S26 Ultra بالكفالة الرسمية</h1>
-            <p class="hero-sub" id="heroSub">أحدث أجهزة سامسونج الأصلية متوفرة الآن في فروع البراق للاتصالات مع ضمان رسمي معتمد وفحص فوري عبر رقم IMEI.</p>
+            <span class="hero-eyebrow" id="heroLabel">Galaxy Flagship 2026 | البراق للاتصالات</span>
+            <h1 class="hero-title" id="heroTitle">Galaxy Z Fold 7</h1>
+            <p class="hero-sub" id="heroSub">تصميم قابل للطي فائق النحافة مع كاميرا 200MP وكفالة البراق الرسمية في سوريا.</p>
             <div class="hero-cta-row">
-              <a href="./products/" class="btn-solid" data-i18n="hero.ctaProducts">تصفح المنتجات</a>
-              <button type="button" class="btn-outline" id="heroWaCta" data-i18n="hero.ctaWa">استفسر عبر واتساب</button>
+              <button type="button" class="btn-white" id="heroWaCta" data-i18n="hero.ctaWa">استفسر عبر واتساب</button>
+              <a href="./products/galaxy-z-fold-7-5g/" class="link-underline" id="heroLearnLink" data-i18n="hero.ctaProducts">تعرّف على الجهاز</a>
             </div>
           </div>
           <div class="hero-media">
-            <img id="heroImage" src="./assets/zfold7-1.webp" alt="Samsung Galaxy Z Fold 7" width="340" height="340">
+            <img id="heroImage" src="./assets/zfold7-1.webp" alt="Samsung Galaxy Z Fold 7" width="380" height="380">
           </div>
         </div>
 
-        <div class="hero-nav-tabs" role="tablist" aria-label="Featured">
-          <button type="button" class="hero-nav-tab active" data-slide="0" role="tab" aria-selected="true" data-i18n="hero.tab0">هواتف Galaxy</button>
-          <button type="button" class="hero-nav-tab" data-slide="1" role="tab" aria-selected="false" data-i18n="hero.tab1">شاشات QLED 4K</button>
-          <button type="button" class="hero-nav-tab" data-slide="2" role="tab" aria-selected="false" data-i18n="hero.tab2">الأجهزة المنزلية</button>
+        <div class="hero-progress-nav" role="tablist" aria-label="Featured">
+          <button type="button" class="hero-prog-btn active" data-slide="0" role="tab" aria-selected="true">
+            <span class="hero-prog-track"></span>
+            <span class="hero-prog-label" data-i18n="hero.tab0">Galaxy Z Fold 7</span>
+          </button>
+          <button type="button" class="hero-prog-btn" data-slide="1" role="tab" aria-selected="false">
+            <span class="hero-prog-track"></span>
+            <span class="hero-prog-label" data-i18n="hero.tab1">شاشات QLED 4K</span>
+          </button>
+          <button type="button" class="hero-prog-btn" data-slide="2" role="tab" aria-selected="false">
+            <span class="hero-prog-track"></span>
+            <span class="hero-prog-label" data-i18n="hero.tab2">الأجهزة المنزلية</span>
+          </button>
         </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <div class="section-header">
-          <h2 class="section-title" data-i18n="home.catTitle">تسوّق حسب الفئة</h2>
-          <a href="./products/" class="section-link" data-i18n="home.catViewAll">عرض جميع المنتجات</a>
+        <div class="section-header-center">
+          <h2 class="section-title" data-i18n="home.picksTitle">مختارات البراق المميزة</h2>
         </div>
-        <div class="cat-banner-grid" id="homeCategories"></div>
+        <div class="samsung-tabs" id="homePickTabs" role="tablist"></div>
+        <div class="bento-showcase" id="homeBentoGrid"></div>
       </div>
     </section>
 
     <section class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <div>
-            <h2 class="section-title" data-i18n="home.featTitle">الأكثر مبيعاً ووصل حديثاً</h2>
-            <p class="section-subtitle" data-i18n="home.featSub">اختر الجهاز لعرض كامل المواصفات والطلب المباشر عبر واتساب</p>
-          </div>
+          <h2 class="section-title" data-i18n="home.catTitle">تسوّق حسب الفئة</h2>
           <a href="./products/" class="section-link" data-i18n="home.catViewAll">عرض جميع المنتجات</a>
         </div>
-        <div class="product-grid" id="homeFeaturedGrid"></div>
+        <div class="cat-banner-grid" id="homeCategories"></div>
       </div>
     </section>
 
