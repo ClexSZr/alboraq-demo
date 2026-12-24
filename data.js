@@ -1,5 +1,5 @@
 window.ALBORAQ_DATA = {
-  whatsappNumber: "963119448",
+  whatsappNumber: "963956740955",
   categories: [
     {
       id: "phones",
@@ -607,6 +607,10 @@ window.ALBORAQ_DATA = {
       "footer.colPages": "الأقسام",
       "footer.colSupport": "الخدمات والدعم",
       "footer.colContact": "المركز الرئيسي",
+      "footer.linkPhones": "هواتف Galaxy",
+      "footer.linkTv": "شاشات QLED و 4K",
+      "footer.linkTab": "أجهزة Galaxy Tab S11",
+      "footer.linkAppliances": "الأجهزة المنزلية Inverter",
       "footer.hq": "دمشق، الشعلان، شارع الأمير عمر الجزائري، مقابل حديقة السبكي",
       "footer.copy": "© 2026 شركة البراق للاتصالات. جميع الحقوق محفوظة."
     },
@@ -710,6 +714,10 @@ window.ALBORAQ_DATA = {
       "footer.colPages": "Navigation",
       "footer.colSupport": "Support & Services",
       "footer.colContact": "Headquarters",
+      "footer.linkPhones": "Galaxy Phones",
+      "footer.linkTv": "QLED & 4K TVs",
+      "footer.linkTab": "Galaxy Tab S11",
+      "footer.linkAppliances": "Digital Inverter",
       "footer.hq": "Damascus, Al-Shaalan, Prince Omar Al-Jazaery Street, opposite Al-Sabki Garden",
       "footer.copy": "© 2026 Al Boraq Telecom. All rights reserved."
     }

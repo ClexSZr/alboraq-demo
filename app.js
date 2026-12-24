@@ -29,14 +29,16 @@
           `- الجهاز: ${name}${model ? " (" + model + ")" : ""}`,
           color ? `- اللون: ${color}` : null,
           variant ? `- السعة / المقاس: ${variant}` : null,
-          gov ? `- المحافظة: ${gov}` : null
+          gov ? `- المحافظة: ${gov}` : null,
+          "(ملاحظة: هذه رسالة تجريبية من النسخة التفاعلية المقترحة لموقع البراق للاتصالات)"
         ]
       : [
           "Hello Al Boraq Telecom, I would like to inquire about price and availability:",
           `- Device: ${name}${model ? " (" + model + ")" : ""}`,
           color ? `- Color: ${color}` : null,
           variant ? `- Variant: ${variant}` : null,
-          gov ? `- Governorate: ${gov}` : null
+          gov ? `- Governorate: ${gov}` : null,
+          "(Note: Demo inquiry sent from the interactive redesign preview for Al Boraq Telecom)"
         ];
     const msg = lines.filter(Boolean).join("\n");
     return `https://wa.me/${DATA.whatsappNumber}?text=${encodeURIComponent(msg)}`;
@@ -147,26 +149,24 @@
         });
       });
 
-      let list = activePickTab === "highlights"
+      const list = activePickTab === "highlights"
         ? DATA.products.filter((p) => p.featured).slice(0, 5)
         : DATA.products.filter((p) => p.cat === activePickTab);
-      if (list.length < 5) {
-        const extras = DATA.products.filter((p) => !list.includes(p));
-        list = [...list, ...extras].slice(0, 5);
-      }
+
+      grid.className = `bento-showcase count-${Math.min(list.length, 5)}`;
 
       grid.innerHTML = list.map((p, i) => {
         const name = lang === "ar" ? p.nameAr : p.nameEn;
         const tag = lang === "ar" ? p.tagAr : p.tagEn;
-        const isBig = i === 0;
+        const isBig = list.length >= 5 && i === 0;
         return `
           <article class="bento-card ${isBig ? "featured" : ""}">
             ${tag ? `<span class="bento-badge">${tag}</span>` : ""}
             <a href="${url(`products/${p.slug}/`)}" class="bento-img-wrap">
-              <img src="${url(p.gallery[0])}" alt="${name}" loading="lazy" width="${isBig ? 320 : 180}" height="${isBig ? 300 : 155}">
+              <img src="${url(p.gallery[0])}" alt="${name}" loading="lazy" width="${isBig ? 320 : 200}" height="${isBig ? 300 : 175}">
             </a>
             <h3 class="bento-title"><a href="${url(`products/${p.slug}/`)}">${name}</a></h3>
-            <p class="bento-meta">${isBig ? (lang === "ar" ? p.summaryAr : p.summaryEn) : p.model}</p>
+            <p class="bento-meta">${isBig || list.length <= 3 ? (lang === "ar" ? p.summaryAr : p.summaryEn) : p.model}</p>
             <div class="bento-actions">
               <a href="${url(`products/${p.slug}/`)}" class="btn-solid btn-sm">${t("card.details")}</a>
               <button type="button" class="btn-wa-primary btn-sm" data-quick-wa="${p.slug}">${t("card.askWa")}</button>
